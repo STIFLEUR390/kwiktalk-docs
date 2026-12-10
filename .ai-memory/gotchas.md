@@ -251,3 +251,34 @@ aucune collection.
 **Conséquence** : pas de page d'index par section, la première page numérotée
 (`1.presentation.md`, `1.workspace.md`, `1.plans.md`…) sert d'entrée, et les URL
 de section (`/fr/start`) renvoient 404 — comportement identique à l'ancienne doc.
+
+## `::u-alert` n'a pas de slot par défaut : le texte disparaît
+
+**Piège vérifié le 10/12/2026 en navigateur** : avec la syntaxe « naturelle »
+
+```md
+::u-alert{color="info" icon="i-lucide-info"}
+Le texte de l'alerte.
+::
+```
+
+l'alerte s'affiche avec son **icône et son fond, mais sans aucun texte** — les
+77 blocs `::u-alert` du site étaient dans ce cas, sans erreur au build ni dans
+la console.
+
+Cause : Nuxt UI `UAlert` expose les slots `leading`, `title`, `description`,
+`actions`, `close` — **pas de slot par défaut**. MDC passe le contenu dans le
+slot par défaut, qui est donc jeté silencieusement.
+
+**Correctif** : déclarer le slot explicitement, une ligne après l'ouverture.
+
+```md
+::u-alert{color="info" icon="i-lucide-info"}
+#description
+Le texte de l'alerte.
+::
+```
+
+Vérification rapide après modification de `content/` : le texte doit être dans le
+HTML rendu, hors `<script>` (le payload Nuxt contient le texte même quand le
+rendu est vide — un simple `grep` sur la page ment).
