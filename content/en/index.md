@@ -78,6 +78,7 @@ WhatsApp terms.
 ::
 
 ::u-alert{color="info" icon="i-lucide-book-open"}
+#description
 This documentation describes how to use your account. Platform administration
 (organisation users, plans, global settings) is handled by KwikTalk support and
 is not covered here.

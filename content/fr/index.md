@@ -78,6 +78,7 @@ de KwikTalk et de WhatsApp.
 ::
 
 ::u-alert{color="info" icon="i-lucide-book-open"}
+#description
 Cette documentation décrit l'utilisation du compte. L'administration de la
 plateforme (utilisateurs de l'organisation, plans, paramètres globaux) relève du
 support KwikTalk et n'est pas traitée ici.
