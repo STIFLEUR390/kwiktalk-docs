@@ -60,6 +60,8 @@ single page.
 | Send to a single recipient | [Single messages](/en/daily/messages) |
 | Read your customers' replies | [Incoming messages](/en/daily/inbox) |
 | Answer automatically | [Chatbot](/en/daily/chatbot) |
+| Give the AI documents to answer from | [Chatbot](/en/daily/chatbot) |
+| Receive events in your tools | [API and webhooks](/en/developers/api) |
 | Manage your subscription and invoices | [Account and billing](/en/billing/plans) |
 | Connect an external tool | [API](/en/developers/api) |
 

@@ -12,7 +12,7 @@ bilingue **fr/en**, déployé sur **Dokploy** derrière Traefik.
 | | |
 |---|---|
 | Repo | `github.com/STIFLEUR390/kwiktalk-docs` (branche `main`) |
-| Live | https://kwiktalk-docs.applix.fr |
+| Live | https://kwiktalk-docs-jut5.vercel.app (Vercel ; le domaine `kwiktalk-docs.applix.fr` renvoie 404 depuis le 10/12/2026) |
 | Image Docker | `devmaster2023/kwiktalk-docs:vN` (Docker Hub) |
 | App Dokploy | `S9Oi1xObtJOt8Azg4oYwW` |
 | Projet Dokploy | `2NYRN0nkgXcIakWCAW9l5` (« new-kwiktalk ») |
@@ -60,11 +60,18 @@ Tout le reste du fichier est secondaire face à cette règle.
 ## État de la documentation
 
 Réécrite le 11/10/2026 à partir du **code réel** (`kwiktalk-inertiajs`), en bilingue,
-et **déployée en production** (image `v10`).
+et **déployée en production**. Mise à jour le **10/12/2026** après test complet de
+l'application (compte de test, envois texte/image entre deux instances connectées).
 
 - **50 pages** : 25 FR + 25 EN, réparties en 5 sections.
 - **Portée** : pages publiques + rôle `user` — jamais l'administration.
-- **Images** : générées avec `codesnap` (`--disable-watermark`), dans `public/images/`.
+- **Tarifs réels** : Starter 3 000 / Growth 12 000 / Business 35 000 FCFA par mois
+  (trimestriel -10 %, annuel -17 %), essai 30 jours (Starter) / 14 jours (payants).
+- **Fonctions ajoutées à la doc** : campagnes en 4 étapes, base de connaissances,
+  webhooks sortants signés, copilote IA de la boîte de réception, génération de
+  templates IA, réglages de protection anti-ban, consommation IA.
+- **Images** : `public/images/` — captures d'écran anonymisées (aucun numéro de
+  téléphone réel, aucun e-mail) + images `codesnap` existantes.
 - **Sections (identiques dans les deux locales, slugs anglais)** :
   `1.start`, `2.daily`, `3.billing`, `4.help`, `5.developers` —
   indispensable au sélecteur de langue. Seuls les `title:` / `.navigation.yml`

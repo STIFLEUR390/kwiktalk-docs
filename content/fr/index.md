@@ -60,6 +60,8 @@ sur une seule page.
 | Envoyer à un seul destinataire | [Messages individuels](/fr/daily/messages) |
 | Lire les réponses de vos clients | [Messages reçus](/fr/daily/inbox) |
 | Répondre automatiquement | [Chatbot](/fr/daily/chatbot) |
+| Fournir des documents à l'IA | [Chatbot](/fr/daily/chatbot) |
+| Recevoir les événements dans vos outils | [API et webhooks](/fr/developers/api) |
 | Gérer votre abonnement et vos factures | [Compte et facturation](/fr/billing/plans) |
 | Connecter un outil externe | [API](/fr/developers/api) |
 

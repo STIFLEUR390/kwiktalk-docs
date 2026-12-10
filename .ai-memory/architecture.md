@@ -1,5 +1,12 @@
 # Architecture
 
+> **Déploiement au 10/12/2026** : le site public servant de référence est
+> `https://kwiktalk-docs-jut5.vercel.app` (projet Vercel lié au repo GitHub). Le
+> domaine `kwiktalk-docs.applix.fr` renvoie `404 page not found` et l'application
+> Dokploy `S9Oi1xObtJOt8Azg4oYwW` n'est plus retrouvée par l'API Dokploy. Le
+> `Dockerfile` reste la trace du déploiement historique ; un push sur `main`
+> déclenche le build Vercel.
+
 ## Stack
 
 **Docus** — thème de documentation posé sur **Nuxt 4** avec `@nuxt/content`.

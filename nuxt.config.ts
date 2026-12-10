@@ -18,7 +18,7 @@ export default defineNuxtConfig({
   // sitemap throw au build ("You must provide a site URL to prerender a sitemap").
   site: {
     name: 'KwikTalk Docs',
-    url: 'https://kwiktalk-docs.applix.fr',
+    url: 'https://kwiktalk-docs-jut5.vercel.app',
   },
 
   // Note : le build tente de joindre fonts.google.com depuis Node (injoignable
@@ -32,6 +32,9 @@ export default defineNuxtConfig({
       // SSR et perdait les balises `og:image` générées au build. Avec `true`,
       // chaque route produit `x/index.html` et le handler statique la sert.
       autoSubfolderIndex: true,
+      // Réduit le pic mémoire du prerender (le VPS swappe vite, cf.
+      // .ai-memory/errors.md §1). Coût : quelques dizaines de secondes.
+      concurrency: 1,
     },
   },
 })
