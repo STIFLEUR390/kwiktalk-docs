@@ -1,123 +1,99 @@
-# Docus i18n Starter
+# KwikTalk Docs
 
-> A beautiful, internationalized starter for creating multi-language documentation with Docus
+> Documentation officielle de **KwikTalk**, site bilingue **fr/en** construit avec
+> [Docus](https://docus.dev) (Nuxt 4 + `@nuxt/content`).
 
-This is the i18n Docus starter template that provides everything you need to build beautiful, multi-language documentation sites with Markdown and Vue components.
+Parcours complet de l'utilisateur : création de compte, connexion WhatsApp,
+campagnes, boîte de réception, chatbot, facturation, API et webhooks —
+50 pages (25 par langue), publiques + rôle `user`.
 
-## ✨ Features
+## ✨ Fonctionnalités
 
-- 🌍 **Internationalization** - Native i18n support for multi-language docs
-- 🎨 **Beautiful Design** - Clean, modern documentation theme
-- 📱 **Responsive** - Mobile-first responsive design  
-- 🌙 **Dark Mode** - Built-in dark/light mode support
-- 🔍 **Search** - Full-text search functionality per language
-- 📝 **Markdown Enhanced** - Extended markdown with custom components
-- 🎨 **Customizable** - Easy theming and brand customization
-- ⚡ **Fast** - Optimized for performance with Nuxt 4
-- 🔧 **TypeScript** - Full TypeScript support
+- 🌍 **Bilingue** — français et anglais, mêmes slugs dans les deux langues
+- 🔍 **Recherche plein texte** par langue (`Ctrl+K`)
+- 🌙 **Mode sombre / clair** intégré
+- 📱 **Responsive** — mobile first
+- ⚡ **Statique** — toutes les pages sont prerendered au build, servi par nginx
+- 🖼️ **Captures d'écran** dans `public/images/` (anonymisées)
 
-## 🚀 Quick Start
+## 🚀 Démarrage
 
 ```bash
-# Install dependencies
 npm install
-
-# Start development server
 npm run dev
 ```
 
-Your multilingual documentation site will be running at `http://localhost:3000`
+Le site tourne sur `http://localhost:3000` :
 
-## 🌍 Languages
+| Route | Contenu |
+|---|---|
+| `/` | redirection i18n |
+| `/fr` | accueil français |
+| `/en` | accueil anglais |
 
-This starter comes pre-configured with:
-- 🇺🇸 **English** (`en`) - Default language
-- 🇫🇷 **Français** (`fr`) - French translation
-
-## 📁 Project Structure
-
-```
-my-docs/
-├── content/              # Your markdown content
-│   ├── en/              # English content
-│   │   ├── index.md     # English homepage
-│   │   └── docs/        # English documentation
-│   └── fr/              # French content
-│       ├── index.md     # French homepage
-│       └── docs/        # French documentation
-├── public/              # Static assets
-├── nuxt.config.ts       # Nuxt configuration with i18n setup
-└── package.json         # Dependencies and scripts
-```
-
-### Content Structure
-
-The content is organized by language, making it easy to manage translations:
+## 📁 Structure du projet
 
 ```
-content/
-├── en/                   # English content
-│   ├── index.md
-│   ├── 1.getting-started/
-│   │   ├── installation.md
-│   │   └── configuration.md
-│   └── 2.essentials/
-│       ├── markdown.md
-│       └── components.md
-└── fr/                   # French content
-    ├── index.md
-    ├── 1.getting-started/
-    │   ├── installation.md
-    │   └── configuration.md
-    └── 2.essentials/
-        ├── markdown.md
-        └── components.md
+kwiktalk-docs/
+├── content/
+│   ├── fr/                     # Contenu français
+│   │   ├── index.md            # Accueil
+│   │   ├── 1.start/            # Démarrage
+│   │   │   ├── .navigation.yml # Titre de section dans la sidebar
+│   │   │   └── 1.presentation.md
+│   │   ├── 2.daily/            # Au quotidien
+│   │   ├── 3.billing/          # Compte et facturation
+│   │   ├── 4.help/             # Aide
+│   │   └── 5.developers/       # Développeurs (API, webhooks)
+│   └── en/                     # Mêmes chemins, slugs identiques
+├── public/
+│   └── images/                 # Captures utilisées dans le contenu
+├── docker/                     # Configuration nginx
+├── app.config.ts               # En-tête « KwikTalk »
+├── nuxt.config.ts              # i18n, prerender, site.url
+├── Dockerfile                  # Build statique + nginx (déploiement Dokploy)
+└── package.json
 ```
 
-## 🔗 URL Structure
+### Règles de contenu
 
-The i18n starter generates URLs with language prefixes:
+- **Les deux locales partagent exactement les mêmes chemins** : un slug divergent
+  en `fr` ou `en` donne un 404 au clic sur le sélecteur de langue.
+- Les fichiers sont numérotés (`1.presentation.md`) ; le préfixe n'apparaît pas
+  dans l'URL (`1.start/4.connect-whatsapp.md` → `/fr/start/connect-whatsapp`).
+- Chaque dossier de section contient un `.navigation.yml` (`title:`), sinon la
+  sidebar affiche le nom de dossier brut.
+- **Jamais de `index.md`** dans un sous-dossier de `content/<locale>/` : Docus le
+  réserve à la racine et renvoie un 404 pour `<section>/index.md`.
+- Guillemeter toute valeur de frontmatter contenant ` : `, sinon le prerender
+  échoue en 500 et la page manque au build.
 
-- English: `/en/getting-started/installation`
-- French: `/fr/getting-started/installation`
-- Default locale fallback: `/getting-started/installation` (redirects to English)
+## 🛠 Commandes
 
-## ⚡ Built with
+| Tâche | Commande |
+|---|---|
+| Développement | `npm run dev` |
+| Build de production | `npm run build` |
+| Image Docker | `docker build --pull=false --provenance=false --sbom=false -t devmaster2023/kwiktalk-docs:vN -f Dockerfile .` |
 
-This starter comes pre-configured with:
+Pas de linter, ni typecheck, ni test runner : la preuve qu'un changement marche,
+c'est un build vert puis le site qui répond (voir [`.ai-memory/tests.md`](.ai-memory/tests.md)).
 
-- [Nuxt 4](https://nuxt.com) - The web framework
-- [Nuxt Content](https://content.nuxt.com/) - File-based CMS
-- [Nuxt i18n](https://i18n.nuxt.com/) - Internationalization
-- [Nuxt UI](https://ui.nuxt.com) - UI components
-- [Nuxt Image](https://image.nuxt.com/) - Optimized images
-- [Tailwind CSS 4](https://tailwindcss.com/) - Utility-first CSS
-- [Docus Layer](https://www.npmjs.com/package/docus) - Documentation theme
+## 🚀 Déploiement
+
+Le build se fait **dans le `Dockerfile`** (étage `build` → prerender, puis
+`nginx:alpine`). Un `git push` sur `main` déclenche le déploiement automatique
+sur **Dokploy**.
+
+⚠️ Le prerender demande ~2 Go de RAM : **ne jamais builder sur le VPS** (le build
+reste `running` indéfiniment sans erreur). Voir [`.ai-memory/`](.ai-memory/index.md).
 
 ## 📖 Documentation
 
-For detailed documentation on customizing your Docus project, visit the [Docus Documentation](https://docus.dev)
+- [Docus](https://docus.dev) — le thème utilisé
+- [Nuxt Content](https://content.nuxt.com) — le moteur de contenu
+- Mémoire du projet : [`.ai-memory/`](.ai-memory/index.md)
 
-### 🤖 AI Assistant Skill
+## 📄 Licence
 
-Get started quickly with Docus by adding specialized knowledge to your AI assistant (Cursor, Claude, etc.):
-
-```bash
-npx skills add nuxt-content/docus
-```
-
-This skill helps you create documentation faster by providing your AI assistant with best practices, MDC component usage, ready-to-use templates, writing guidelines, and configuration tips for Docus. Perfect for quickly scaffolding new documentation projects.
-
-## 🚀 Deployment
-
-Build for production:
-
-```bash
-npm run build
-```
-
-The built files will be in the `.output` directory, ready for deployment to any hosting provider that supports Node.js.
-
-## 📄 License
-
-[MIT License](https://opensource.org/licenses/MIT) 
+[MIT License](https://opensource.org/licenses/MIT)
